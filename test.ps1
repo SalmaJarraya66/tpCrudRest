@@ -1,4 +1,4 @@
-# Tests every endpoint. Start the server first (start.cmd), then run this in a second terminal.
+# Tests every endpoint. Deploy first (deploy.cmd), then run this in a second terminal.
 $base = 'http://localhost:8080/BookTrainWebServiceRest/resources/trains'
 $script:failed = 0
 $script:results = @()
@@ -36,7 +36,7 @@ function IsXml($r) { $r.Type -like 'application/xml*' }
 function Count($r, $path) { ([xml]$r.Body).SelectNodes($path).Count }
 
 try { $null = Send 'GET' $base } catch {
-    Write-Host "The server does not answer on $base. Run start.cmd first." -ForegroundColor Red
+    Write-Host "The server does not answer on $base. Run deploy.cmd first." -ForegroundColor Red
     exit 1
 }
 

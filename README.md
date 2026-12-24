@@ -1,32 +1,31 @@
-# TP2 - BookTrainWebServiceRest
+# TP2 - BookTrainWebServiceRest (GlassFish)
 
-CRUD REST service for trains and reservations: Java 17, JAX-RS (`javax.ws.rs`), Jersey 2.40, JAXB, Maven.
-It runs on an embedded Grizzly server, so GlassFish is not needed.
+CRUD REST service for trains and reservations: Java EE 8, JAX-RS (`javax.ws.rs`), JAXB, Maven, GlassFish 5.1.
 
-## Install
+## Requirements
 
-- JDK 17
-- Maven, on the PATH or in `C:\tools\apache-maven-...` (`start.ps1` finds both)
-- Internet access for the first start: Maven downloads the libraries
+- GlassFish 5.1 with a JDK 8
+- JDK 17 and Maven to build (`deploy.ps1` finds both)
 
-## Run
+## Build and deploy
 
-In VS Code: **File > Open Folder** and choose the folder that contains `pom.xml`. In the terminal:
+    .\deploy.cmd
 
-    .\start.cmd
+The script looks for GlassFish in the Downloads folder. To choose another copy:
 
-Wait for `BOOKTRAIN REST API IS RUNNING`. Stop with Ctrl+C.
+    .\deploy.cmd -GlassFish "C:\path\to\glassfish5"
 
-By hand, in any new PowerShell window:
+Stop GlassFish with `.\deploy.cmd -Stop`.
 
-    $env:Path += ";C:\tools\apache-maven-3.10.3\bin"
-    mvn clean compile exec:java
+By hand:
+
+    mvn clean package
+    asadmin start-domain domain1
+    asadmin deploy --force=true --contextroot BookTrainWebServiceRest target\BookTrainWebServiceRest.war
 
 ## Test
 
-With the server running, open a second terminal:
-
-    .\test.cmd
+Run `.\test.cmd` once the service is deployed, or import `TP2_BookTrain.postman_collection.json` in Postman.
 
 ## Endpoints
 
@@ -44,7 +43,7 @@ Base: `http://localhost:8080/BookTrainWebServiceRest/resources`
 | DELETE | `/trains/booktrains/{id}` | 202 |
 
 An unknown train or reservation returns 204 (No Content), as in the TP. Invalid values return 400.
-Reservations are kept in memory and disappear when the server stops.
+Reservations are kept in memory and disappear when the server stops or the application is redeployed.
 
 ## Demo commands (PowerShell)
 
